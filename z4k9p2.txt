@@ -212,7 +212,6 @@ CCTV-8K,http://104.152.209.49:8181/720p/cctv8k.m3u8
 浙江民生休闲,http://ali-xwl.cztv.com/live/channel061080Plxw.m3u8
 浙江民生休闲,https://ali-xwl.cztv.com/live/channel061080Plxw.m3u8
 浙江民生休闲,http://ali-vl.cztv.com/channels/lantian/channel006/360p.m3u8
-浙江公共新闻,http://45.192.97.170:8880/play/11769.m3u8
 之江纪录,http://ali-xwl.cztv.com/live/channel121080Pnew.m3u8
 之江纪录,http://ali-xwl.cztv.com/live/channel121080Plxw.m3u8
 之江纪录,http://8.138.7.223/so/tool/live/20261205081440_00002.m3u8
@@ -873,7 +872,6 @@ CCTV-8K,http://104.152.209.49:8181/720p/cctv8k.m3u8
 华视,http://50.7.38.210:8072/ctshd_twn/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 华视,http://211.72.174.95:8114/0.ts
 华视新闻,https://hrtv.118138.xyz/hr/5Y2O6KeG5paw6Ze7.m3u8
-华视新闻,http://45.192.97.170:8880/play/1311.m3u8
 华视新闻,https://d2jc41c1shgcol.cloudfront.net/live/ctsnewsqt/playlist.m3u8
 民视,https://master.tucableip.com/ftvhd/index.m3u8
 民视,https://hami.gxdx.org/hami/1534.m3u8?key=0a91c689988e5000119015531abd677ea1ecaf0b674350d7&direct=1
@@ -892,7 +890,6 @@ TVBS亚洲,http://38.64.72.148/hls/modn/list/4005/chunklist1.m3u8
 TVBS新闻,http://38.64.72.148/hls/modn/list/4027/playlist.m3u8
 TVBS新闻,http://38.64.72.148/hls/modn/list/4005/chunklist1.m3u8
 TVBS新闻,http://50.7.38.210:8072/tvbs_n/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
-TVBS欢乐,http://45.192.97.170:8880/play/1327.m3u8
 TVBS欢乐,http://50.7.38.210:8072/tvbshuanle_twn/playlist.m3u8?tid=mcd0148723081a&ct=11534127487&tsum=68469d6aac158931d2da4f76b6208105
 TVBS欢乐,http://50.7.38.210:8072/tvbshuanle_twn/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 中天新闻,http://50.7.38.210:8072/ctinews/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
@@ -918,7 +915,6 @@ TVBS欢乐,http://50.7.38.210:8072/tvbshuanle_twn/playlist.m3u8?tid=mc2ccf108252
 东森电影,http://50.7.38.210:8072/ettvmovie/playlist.m3u8?tid=mcf8bbea8e5a04&ct=11720570279&tsum=1917ff051dd5221acc839c32956b0171
 东森洋片,https://hrtv.118138.xyz/hr/5Lic5qOu5rSL54mH.m3u8
 东森洋片,http://50.7.38.210:8072/ettvwestern/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
-东森洋片,http://45.192.97.170:8880/play/153416.m3u8
 三立新闻,http://50.7.38.210:8072/sanlizhonghe/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 三立新闻,http://50.7.38.210:8072/ctiasia_twn/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 三立新闻,https://d2jc41c1shgcol.cloudfront.net/live/iNEWS/playlist.m3u8
@@ -931,7 +927,6 @@ TVBS欢乐,http://50.7.38.210:8072/tvbshuanle_twn/playlist.m3u8?tid=mc2ccf108252
 非凡新闻,http://50.7.38.210:8072/feifannews_twn/playlist.m3u8
 非凡新闻,http://50.7.38.210:8072/feifannews_twn/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 寰宇新闻,https://hrtv.118138.xyz/hr/5a-w5a6H5paw6Ze7.m3u8
-寰宇新闻,http://45.192.97.170:8880/play/1318.m3u8
 寰宇新闻,http://50.7.38.210:8072/huanyuxinwen_twn/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 纬来体育,http://50.7.38.210:8072/videolandsport/playlist.m3u8
 纬来体育,http://50.7.38.210:8072/videolandsport/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
@@ -976,7 +971,6 @@ LIVE三立,https://d2jc41c1shgcol.cloudfront.net/live/setnewsrtmp/playlist.m3u8
 中视菁采,http://167.88.62.43:64009/0.ts
 纬来综合,http://50.7.38.210:8072/videolandzonghe/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 纬来综合,http://50.7.38.210:8072/videolandzonghe/playlist.m3u8
-八大精彩,http://45.192.97.170:8880/play/1329.m3u8
 年代MUCH,http://50.7.38.210:8072/niandaitv_twn/playlist.m3u8?tid=mcf8bbea8e5a04&ct=11720570279&tsum=bc1a723541cab0c6323b5137bd8c852f
 JET综合,http://50.7.38.210:8072/jet/playlist.m3u8?tid=mcf8bbea8e5a04&ct=11720570279&tsum=dbcd3bee1c683eb9c17eed335f7ac46e
 MOMO综合,https://lunbo.ottiptv.cc/huya/23352563
@@ -1047,7 +1041,6 @@ HOY资讯台,http://50.7.38.210:8072/hoycaijing_twn/playlist.m3u8?tid=mc2ccf1082
 凤凰香港,http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.m3u8
 澳视澳门,https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/708914.m3u8
 澳视澳门,https://live5.tdm.com.mo/ch1/ch1.live/playlist.m3u8
-莲花卫视,http://45.192.97.170:8880/play/1208.m3u8
 TVB娱乐新闻台,https://cdn6.cc.cd/163189/ylxw
 TVB娱乐新闻台,http://50.7.38.210:8072/Tvbentertainment/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 TVB娱乐新闻台,http://php.jdshipin.com/TVOD/iptv.php?id=tvbylxw
