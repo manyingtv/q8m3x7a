@@ -417,8 +417,6 @@ http://ali-xwl.cztv.com/live/channel061080Plxw.m3u8
 https://ali-xwl.cztv.com/live/channel061080Plxw.m3u8
 #EXTINF:-1 group-title="🏠浙江全套",浙江民生休闲
 http://ali-vl.cztv.com/channels/lantian/channel006/360p.m3u8
-#EXTINF:-1 group-title="🏠浙江全套",浙江公共新闻
-http://45.192.97.170:8880/play/11769.m3u8
 #EXTINF:-1 group-title="🏠浙江全套",之江纪录
 http://ali-xwl.cztv.com/live/channel121080Pnew.m3u8
 #EXTINF:-1 group-title="🏠浙江全套",之江纪录
@@ -1700,8 +1698,6 @@ http://211.72.174.95:8114/0.ts
 #EXTINF:-1 group-title="🏝️台湾",华视新闻
 https://hrtv.118138.xyz/hr/5Y2O6KeG5paw6Ze7.m3u8
 #EXTINF:-1 group-title="🏝️台湾",华视新闻
-http://45.192.97.170:8880/play/1311.m3u8
-#EXTINF:-1 group-title="🏝️台湾",华视新闻
 https://d2jc41c1shgcol.cloudfront.net/live/ctsnewsqt/playlist.m3u8
 #EXTINF:-1 group-title="🏝️台湾",民视
 https://master.tucableip.com/ftvhd/index.m3u8
@@ -1737,8 +1733,6 @@ http://38.64.72.148/hls/modn/list/4027/playlist.m3u8
 http://38.64.72.148/hls/modn/list/4005/chunklist1.m3u8
 #EXTINF:-1 group-title="🏝️台湾",TVBS新闻
 http://50.7.38.210:8072/tvbs_n/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
-#EXTINF:-1 group-title="🏝️台湾",TVBS欢乐
-http://45.192.97.170:8880/play/1327.m3u8
 #EXTINF:-1 group-title="🏝️台湾",TVBS欢乐
 http://50.7.38.210:8072/tvbshuanle_twn/playlist.m3u8?tid=mcd0148723081a&ct=11534127487&tsum=68469d6aac158931d2da4f76b6208105
 #EXTINF:-1 group-title="🏝️台湾",TVBS欢乐
@@ -1789,8 +1783,6 @@ http://50.7.38.210:8072/ettvmovie/playlist.m3u8?tid=mcf8bbea8e5a04&ct=1172057027
 https://hrtv.118138.xyz/hr/5Lic5qOu5rSL54mH.m3u8
 #EXTINF:-1 group-title="🏝️台湾",东森洋片
 http://50.7.38.210:8072/ettvwestern/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
-#EXTINF:-1 group-title="🏝️台湾",东森洋片
-http://45.192.97.170:8880/play/153416.m3u8
 #EXTINF:-1 group-title="🏝️台湾",三立新闻
 http://50.7.38.210:8072/sanlizhonghe/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 #EXTINF:-1 group-title="🏝️台湾",三立新闻
@@ -1815,8 +1807,6 @@ http://50.7.38.210:8072/feifannews_twn/playlist.m3u8
 http://50.7.38.210:8072/feifannews_twn/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 #EXTINF:-1 group-title="🏝️台湾",寰宇新闻
 https://hrtv.118138.xyz/hr/5a-w5a6H5paw6Ze7.m3u8
-#EXTINF:-1 group-title="🏝️台湾",寰宇新闻
-http://45.192.97.170:8880/play/1318.m3u8
 #EXTINF:-1 group-title="🏝️台湾",寰宇新闻
 http://50.7.38.210:8072/huanyuxinwen_twn/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 #EXTINF:-1 group-title="🏝️台湾",纬来体育
@@ -1905,8 +1895,6 @@ http://167.88.62.43:64009/0.ts
 http://50.7.38.210:8072/videolandzonghe/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 #EXTINF:-1 group-title="🏝️台湾",纬来综合
 http://50.7.38.210:8072/videolandzonghe/playlist.m3u8
-#EXTINF:-1 group-title="🏝️台湾",八大精彩
-http://45.192.97.170:8880/play/1329.m3u8
 #EXTINF:-1 group-title="🏝️台湾",年代MUCH
 http://50.7.38.210:8072/niandaitv_twn/playlist.m3u8?tid=mcf8bbea8e5a04&ct=11720570279&tsum=bc1a723541cab0c6323b5137bd8c852f
 #EXTINF:-1 group-title="🏝️台湾",JET综合
@@ -2043,8 +2031,6 @@ http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.m3u8
 https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/708914.m3u8
 #EXTINF:-1 group-title="🌉港澳",澳视澳门
 https://live5.tdm.com.mo/ch1/ch1.live/playlist.m3u8
-#EXTINF:-1 group-title="🌉港澳",莲花卫视
-http://45.192.97.170:8880/play/1208.m3u8
 #EXTINF:-1 group-title="🌉港澳",TVB娱乐新闻台
 https://cdn6.cc.cd/163189/ylxw
 #EXTINF:-1 group-title="🌉港澳",TVB娱乐新闻台
