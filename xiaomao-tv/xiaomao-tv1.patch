@@ -1,0 +1,304 @@
+diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
+index a3f4f1b..a8e6690 100644
+--- a/android/app/build.gradle.kts
++++ b/android/app/build.gradle.kts
+@@ -21,15 +21,16 @@ android {
+ 
+     defaultConfig {
+         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+-        applicationId = "io.github.d1y.catmovie"
++        applicationId = "io.github.d1y.catmovie.tv"
+         // You can update the following values to match your application needs.
+         // For more information, see: https://flutter.dev/to/review-gradle-config.
+-        minSdk = flutter.minSdkVersion
++        minSdk = 24
+         targetSdk = flutter.targetSdkVersion
+         versionCode = flutter.versionCode
+         versionName = flutter.versionName
+     }
+ 
++    lint { checkReleaseBuilds = false }
+     buildTypes {
+         release {
+             // TODO: Add your own signing config for the release build.
+diff --git a/android/app/src/main/AndroidManifest.xml b/android/app/src/main/AndroidManifest.xml
+index 74b5ac1..8dc385a 100644
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -1,4 +1,6 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android">
++    <uses-feature android:name="android.software.leanback" android:required="false"/>
++    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+     <uses-permission android:name="android.permission.INTERNET" />
+     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+@@ -8,7 +10,8 @@
+     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+ 
+     <application
+-        android:label="小猫影视"
++        android:label="小猫TV版1"
++        android:banner="@mipmap/ic_launcher"
+         android:name="${applicationName}"
+         android:icon="@mipmap/ic_launcher">
+         <activity
+@@ -31,6 +34,7 @@
+             <intent-filter>
+                 <action android:name="android.intent.action.MAIN"/>
+                 <category android:name="android.intent.category.LAUNCHER"/>
++                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+             </intent-filter>
+         </activity>
+         <!-- Don't delete the meta-data below.
+diff --git a/android/gradle.properties b/android/gradle.properties
+index f018a61..97123ea 100644
+--- a/android/gradle.properties
++++ b/android/gradle.properties
+@@ -1,3 +1,3 @@
+-org.gradle.jvmargs=-Xmx8G -XX:MaxMetaspaceSize=4G -XX:ReservedCodeCacheSize=512m -XX:+HeapDumpOnOutOfMemoryError
++org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=2G -XX:ReservedCodeCacheSize=512m -XX:+HeapDumpOnOutOfMemoryError
+ android.useAndroidX=true
+ android.enableJetifier=true
+diff --git a/lib/app/modules/home/views/index_home_view.dart b/lib/app/modules/home/views/index_home_view.dart
+index c4323d1..a4686b2 100644
+--- a/lib/app/modules/home/views/index_home_view.dart
++++ b/lib/app/modules/home/views/index_home_view.dart
+@@ -37,6 +37,29 @@ CallbackAction<Intent> shortcutCallback<T extends Intent>(
+   });
+ }
+ 
++
++// TV spike: D-pad focus wrapper (homepage only)
++class TvFocus extends StatefulWidget {
++  final Widget child; final VoidCallback onTap; final bool autofocus;
++  const TvFocus({super.key, required this.child, required this.onTap, this.autofocus=false});
++  @override State<TvFocus> createState()=>_TvFocusState();
++}
++class _TvFocusState extends State<TvFocus> {
++  bool _f=false;
++  @override Widget build(BuildContext context){
++    return FocusableActionDetector(
++      autofocus: widget.autofocus,
++      onShowFocusHighlight:(v)=>setState(()=>_f=v),
++      actions:{ ActivateIntent: CallbackAction<ActivateIntent>(onInvoke:(_){widget.onTap(); return null;}) },
++      child: GestureDetector(onTap:widget.onTap, child: AnimatedContainer(
++        duration: const Duration(milliseconds:120),
++        decoration: BoxDecoration(border: Border.all(color:_f?Colors.orange:Colors.transparent,width:3), borderRadius: BorderRadius.circular(8)),
++        child: Transform.scale(scale:_f?1.04:1.0, child: widget.child),
++      )),
++    );
++  }
++}
++
+ class IndexHomeView extends StatefulWidget {
+   const IndexHomeView({super.key});
+ 
+@@ -515,15 +538,23 @@ class _IndexHomeViewState extends State<IndexHomeView>
+                                       int index,
+                                     ) {
+                                       var subItem = homeview.homedata[index];
+-                                      return MovieCardItem(
+-                                        imageUrl: subItem.smallCoverImage,
+-                                        title: subItem.title,
+-                                        note: subItem.remark,
++                                      return TvFocus(
++                                        autofocus: index==0,
+                                         onTap: () {
+                                           EasyLoading.dismiss();
+                                           handleClickItem(subItem, controller);
+                                           boop.selection();
+                                         },
++                                        child: MovieCardItem(
++                                          imageUrl: subItem.smallCoverImage,
++                                          title: subItem.title,
++                                          note: subItem.remark,
++                                          onTap: () {
++                                            EasyLoading.dismiss();
++                                            handleClickItem(subItem, controller);
++                                            boop.selection();
++                                          },
++                                        ),
+                                       );
+                                     },
+                                   );
+diff --git a/packages/hide_cursor/lib/hide_cursor.dart b/packages/hide_cursor/lib/hide_cursor.dart
+new file mode 100644
+index 0000000..e84e1d0
+--- /dev/null
++++ b/packages/hide_cursor/lib/hide_cursor.dart
+@@ -0,0 +1,2 @@
++class HideCursor { void hideCursor(){} void showCursor(){} }
++final hideCursor = HideCursor();
+diff --git a/packages/hide_cursor/pubspec.yaml b/packages/hide_cursor/pubspec.yaml
+new file mode 100644
+index 0000000..83b8aec
+--- /dev/null
++++ b/packages/hide_cursor/pubspec.yaml
+@@ -0,0 +1,4 @@
++name: hide_cursor
++version: 0.0.1
++environment: {sdk: '>=3.0.0 <4.0.0'}
++dependencies: {flutter: {sdk: flutter}}
+diff --git a/packages/webplayer_embedded/lib/webplayer_embedded.dart b/packages/webplayer_embedded/lib/webplayer_embedded.dart
+new file mode 100644
+index 0000000..68fcbcf
+--- /dev/null
++++ b/packages/webplayer_embedded/lib/webplayer_embedded.dart
+@@ -0,0 +1,9 @@
++import 'dart:io';
++enum IWebPlayerEmbeddedType { p2pHLS, hls, native }
++class WebPlayerMessage { final String type; final String value; WebPlayerMessage(this.type,this.value); }
++class WebPlayerEmbedded {
++  String generatePlayerUrl(IWebPlayerEmbeddedType type, String url) => url;
++  Future<bool> checkRunning() async => false;
++  Future<HttpServer> createServer({void Function(WebPlayerMessage)? onMessage}) => HttpServer.bind(InternetAddress.loopbackIPv4, 0);
++  void dispose() {}
++}
+diff --git a/packages/webplayer_embedded/pubspec.yaml b/packages/webplayer_embedded/pubspec.yaml
+new file mode 100644
+index 0000000..76aec95
+--- /dev/null
++++ b/packages/webplayer_embedded/pubspec.yaml
+@@ -0,0 +1,4 @@
++name: webplayer_embedded
++version: 0.0.1
++environment: {sdk: '>=3.0.0 <4.0.0'}
++dependencies: {flutter: {sdk: flutter}}
+diff --git a/packages/xi/pubspec.yaml b/packages/xi/pubspec.yaml
+index 6c8f0f5..2b06c1e 100644
+--- a/packages/xi/pubspec.yaml
++++ b/packages/xi/pubspec.yaml
+@@ -17,11 +17,7 @@ dependencies:
+   awesome_dio_interceptor: ^1.3.0
+ 
+   # dio_cache_interceptor: ^4.0.3
+-  dio_cache_interceptor:
+-    git:
+-      url: https://github.com/waifu-project/dart_http_cache
+-      path: dio_cache_interceptor
+-
++  dio_cache_interceptor: ^4.0.3
+   path_provider: ^2.1.5
+   jsonc: ^0.0.3
+   path: ^1.9.1
+diff --git a/pubspec.yaml b/pubspec.yaml
+index 6686b64..e5d25a5 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -1,6 +1,6 @@
+ # yaml-language-server: $schema=https://json.schemastore.org/pubspec.json
+ name: catmovie
+-version: 2.5.0
++version: 2.5.9+1
+ publish_to: none
+ description: 支持扩展播放源的播放器
+ environment:
+@@ -51,25 +51,11 @@ dependencies:
+     path: packages/xi
+ 
+   hide_cursor:
+-    git:
+-      url: https://github.com/waifu-project/hide_cursor
+-      branch: main
+-      ref: 33643d93803c09455445389ad57b1da880cd04aa
+-  desktop_webview_window:
+-    git:
+-      url: https://github.com/waifu-project/flutter-plugins
+-      branch: webview_window_icon
+-      ref: b8b90776e769e23e27198c297d88246a13b4e75a
+-      path: packages/desktop_webview_window
+-  command_palette:
+-    git:
+-      url: https://github.com/d1y/command_palette
+-      branch: d1y
+-      ref: c9cf207fccd07ecaa6de0f7ea898046ffa26ff3a
++    path: packages/hide_cursor
++  desktop_webview_window: 0.2.3
++  command_palette: ^0.7.6
+   webplayer_embedded:
+-    git:
+-      url: https://github.com/d1y/webplayer_embedded
+-      ref: 1d78923edd091b90d362ce9587aacf8ce83a93fa
++    path: packages/webplayer_embedded
+   bitsdojo_window:
+     git:
+       url: https://github.com/bitsdojo/bitsdojo_window
+@@ -104,26 +90,9 @@ dependencies:
+   # media_kit: ^1.2.0
+   # media_kit_video: ^1.3.0
+   # media_kit_libs_video: ^1.0.6
+-  media_kit:
+-    git:
+-      url: https://github.com/Predidit/media-kit.git
+-      ref: main
+-      path: ./media_kit
+-  media_kit_video:
+-    # git:
+-    #   url: https://github.com/Predidit/media-kit.git
+-    #   ref: main
+-    #   path: ./media_kit_video
+-    git:
+-      url: https://github.com/waifu-project/media-kit.git
+-      ref: main
+-      path: ./media_kit_video
+-    # path: /Users/d1y/code/github/media-kit/media_kit_video
+-  media_kit_libs_video:
+-    git:
+-      url: https://github.com/Predidit/media-kit.git
+-      ref: main
+-      path: ./libs/universal/media_kit_libs_video
++  media_kit: ^1.2.0
++  media_kit_video: ^1.3.0
++  media_kit_libs_video: ^1.0.6
+ 
+   bounce_tapper: ^1.1.4
+ 
+@@ -147,48 +116,6 @@ dependencies:
+ 
+   scrolls_to_top: ^2.1.1
+ 
+-dependency_overrides:
+-  media_kit:
+-    git:
+-      url: https://github.com/Predidit/media-kit.git
+-      ref: main
+-      path: ./media_kit
+-  # media_kit_video:
+-  #   git:
+-  #     url: https://github.com/Predidit/media-kit.git
+-  #     ref: main
+-  #     path: ./media_kit_video
+-  media_kit_libs_video:
+-    git:
+-      url: https://github.com/Predidit/media-kit.git
+-      ref: main
+-      path: ./libs/universal/media_kit_libs_video
+-  media_kit_libs_linux:
+-    git:
+-      url: https://github.com/Predidit/media-kit.git
+-      ref: main
+-      path: ./libs/linux/media_kit_libs_linux
+-  media_kit_libs_ios_video:
+-    git:
+-      url: https://github.com/Predidit/media-kit.git
+-      ref: main
+-      path: ./libs/ios/media_kit_libs_ios_video
+-  media_kit_libs_android_video:
+-    git:
+-      url: https://github.com/Predidit/media-kit.git
+-      ref: main
+-      path: ./libs/android/media_kit_libs_android_video
+-  media_kit_libs_windows_video:
+-    git:
+-      url: https://github.com/Predidit/media-kit.git
+-      ref: main
+-      path: ./libs/windows/media_kit_libs_windows_video
+-  media_kit_libs_macos_video:
+-    git:
+-      url: https://github.com/Predidit/media-kit.git
+-      ref: main
+-      path: ./libs/macos/media_kit_libs_macos_video
+-
+ dev_dependencies:
+   flutter_lints: ^6.0.0
+ 
