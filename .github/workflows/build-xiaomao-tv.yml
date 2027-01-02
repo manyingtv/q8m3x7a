@@ -12,6 +12,9 @@ jobs:
           cd src
           git apply ../xiaomao-tv/xiaomao-tv1.patch
           grep -n "leanback" android/app/src/main/AndroidManifest.xml
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -23,7 +26,12 @@ jobs:
       - name: build 32bit apk
         working-directory: src
         run: |
+          bash script/fetch_git_info.sh
           flutter pub get
+          flutter pub run build_runner build
+          cd JS/cli && bun install
+          cd ../../packages/xi/lib/adapters/templates && bun install && bun run build
+          cd ../../../..
           flutter build apk --release --target-platform android-arm --split-per-abi
           ls -la build/app/outputs/flutter-apk/
       - uses: actions/upload-artifact@v4
