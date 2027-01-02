@@ -59,6 +59,39 @@ index f018a61..97123ea 100644
 +org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=2G -XX:ReservedCodeCacheSize=512m -XX:+HeapDumpOnOutOfMemoryError
  android.useAndroidX=true
  android.enableJetifier=true
+diff --git a/lib/app/modules/home/controllers/home_controller.dart b/lib/app/modules/home/controllers/home_controller.dart
+index cb65e5d..b5fe750 100644
+--- a/lib/app/modules/home/controllers/home_controller.dart
++++ b/lib/app/modules/home/controllers/home_controller.dart
+@@ -25,6 +25,8 @@ import 'package:xi/xi.dart';
+ 
+ const kSmoothListViewDuration = Duration(milliseconds: 210);
+ 
++enum TabSwitchDirection { left, right }
++
+ /// 历史记录处理类型
+ enum UpdateSearchHistoryType {
+   /// 添加
+diff --git a/lib/app/modules/home/views/home_view.dart b/lib/app/modules/home/views/home_view.dart
+index 9b3ba12..937021f 100644
+--- a/lib/app/modules/home/views/home_view.dart
++++ b/lib/app/modules/home/views/home_view.dart
+@@ -74,15 +74,6 @@ class HomeView extends GetView<HomeController> {
+             showInstructions: false,
+           ),
+         ),
+-        onTabSwitch: controller.switchTabview,
+-        onClose: () {
+-          if (homeview.currentBarIndex == 0) {
+-            Future.delayed(const Duration(milliseconds: 100), () {
+-              controller.focusNode.requestFocus();
+-              controller.homeFocusNode.requestFocus();
+-            });
+-          }
+-        },
+         actions: [
+           CommandPaletteAction.nested(
+             label: "切换镜像",
 diff --git a/lib/app/modules/home/views/index_home_view.dart b/lib/app/modules/home/views/index_home_view.dart
 index c4323d1..a4686b2 100644
 --- a/lib/app/modules/home/views/index_home_view.dart
@@ -121,14 +154,63 @@ index c4323d1..a4686b2 100644
                                        );
                                      },
                                    );
+diff --git a/lib/app/modules/play/controllers/play_controller.dart b/lib/app/modules/play/controllers/play_controller.dart
+index e597245..0514105 100644
+--- a/lib/app/modules/play/controllers/play_controller.dart
++++ b/lib/app/modules/play/controllers/play_controller.dart
+@@ -370,17 +370,6 @@ document.addEventListener('DOMContentLoaded', function() {
+     //   webview.addScriptToExecuteOnDocumentCreated(execCode);
+     // }
+ 
+-    webview.setOnUrlRequestCallback((newUrl) {
+-      var realUrl = getIframeRealUrl(newUrl);
+-      updatePlayStateWithUrl(realUrl);
+-      Future.delayed(kDelayExecInjectPlaylistJSCode, () async {
+-        var curr =
+-            playList.firstWhereOrNull((element) => element.url == realUrl);
+-        if (curr == null) return;
+-        setWebviewActivePlay(curr);
+-      });
+-      return true;
+-    });
+ 
+     if (playList.length >= 2) {
+       webview.addScriptToExecuteOnDocumentCreated(
+diff --git a/lib/app/modules/play/views/play_view.dart b/lib/app/modules/play/views/play_view.dart
+index f91f476..6a692af 100644
+--- a/lib/app/modules/play/views/play_view.dart
++++ b/lib/app/modules/play/views/play_view.dart
+@@ -148,11 +148,7 @@ class _PlayViewState extends State<PlayView> with AfterLayoutMixin {
+           logLevel: logLevel,
+         ),
+       );
+-      controller = VideoController(player!, onSpeedUpChanged: (flag) {
+-        if (flag) {
+-          boop.call(HapticsType.medium);
+-        }
+-      });
++      controller = VideoController(player!);
+       if (player!.platform is NativePlayer) {
+         var pp = player!.platform as NativePlayer;
+         var temp = await _tempPath();
+@@ -332,7 +328,6 @@ class _PlayViewState extends State<PlayView> with AfterLayoutMixin {
+     Widget videoView = Video(
+       fit: mediaKitFit,
+       fill: Colors.black,
+-      placeholder: showVideoCover ? _buildCoverImage() : null,
+       controller: controller,
+       onEnterFullscreen: () async {
+         await defaultEnterNativeFullscreen();
 diff --git a/packages/hide_cursor/lib/hide_cursor.dart b/packages/hide_cursor/lib/hide_cursor.dart
 new file mode 100644
-index 0000000..e84e1d0
+index 0000000..82cc17d
 --- /dev/null
 +++ b/packages/hide_cursor/lib/hide_cursor.dart
-@@ -0,0 +1,2 @@
+@@ -0,0 +1,4 @@
 +class HideCursor { void hideCursor(){} void showCursor(){} }
 +final hideCursor = HideCursor();
++
++const kAutoHideCursorDuration = Duration(seconds: 3);
 diff --git a/packages/hide_cursor/pubspec.yaml b/packages/hide_cursor/pubspec.yaml
 new file mode 100644
 index 0000000..83b8aec
@@ -182,7 +264,7 @@ index 6c8f0f5..2b06c1e 100644
    jsonc: ^0.0.3
    path: ^1.9.1
 diff --git a/pubspec.lock b/pubspec.lock
-index 766c93a..c1d26b0 100644
+index 766c93a..138a277 100644
 --- a/pubspec.lock
 +++ b/pubspec.lock
 @@ -5,10 +5,10 @@ packages:
@@ -693,19 +775,6 @@ index 766c93a..c1d26b0 100644
 +    source: path
 +    version: "0.0.1"
    highlight:
-     dependency: transitive
-     description:
-@@ -734,10 +689,10 @@ packages:
-     dependency: "direct main"
-     description:
-       name: html
--      sha256: "6d1264f2dffa1b1101c25a91dff0dc2daee4c18e87cd8538729773c073dbf602"
-+      sha256: "14b94413ed6af755e3df5780fb148bb3280e2062fbe68864a9b7ca5f88bc89c8"
-       url: "https://pub.dev"
-     source: hosted
--    version: "0.15.6"
-+    version: "0.15.8"
-   html_unescape:
      dependency: transitive
      description:
 @@ -750,90 +705,106 @@ packages:
@@ -1659,7 +1728,7 @@ index 766c93a..c1d26b0 100644
 -  flutter: ">=3.35.0"
 +  flutter: ">=3.35.6"
 diff --git a/pubspec.yaml b/pubspec.yaml
-index 6686b64..e5d25a5 100644
+index 6686b64..61d21e5 100644
 --- a/pubspec.yaml
 +++ b/pubspec.yaml
 @@ -1,6 +1,6 @@
@@ -1670,6 +1739,15 @@ index 6686b64..e5d25a5 100644
  publish_to: none
  description: 支持扩展播放源的播放器
  environment:
+@@ -13,7 +13,7 @@ dependencies:
+   get: ^4.7.2
+ 
+   salomon_bottom_bar: ^3.3.2
+-  html: ^0.15.6
++  html: 0.15.6
+   webview_flutter: ^4.13.0
+   modal_bottom_sheet: ^3.0.0
+ 
 @@ -51,25 +51,11 @@ dependencies:
      path: packages/xi
  
