@@ -31,7 +31,7 @@ jobs:
           flutter pub run build_runner build
           cd JS/cli && bun install
           cd ../../packages/xi/lib/adapters/templates && bun install && bun run build
-          cd ../../../..
+          cd $GITHUB_WORKSPACE/src
           flutter build apk --release --target-platform android-arm --split-per-abi
           ls -la build/app/outputs/flutter-apk/
       - uses: actions/upload-artifact@v4
