@@ -1,0 +1,28 @@
+name: build-xiaomao-tv
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: clone upstream and patch
+        run: |
+          git clone --branch release-v2.5.9 --depth 1 https://github.com/waifu-project/movie.git src
+          cd src
+          git apply ../xiaomao-tv/xiaomao-tv1.patch
+          grep -n "leanback" android/app/src/main/AndroidManifest.xml
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.35.7
+          channel: stable
+      - name: build 32bit apk
+        working-directory: src
+        run: |
+          flutter pub get
+          flutter build apk --release --target-platform android-arm --split-per-abi -v 2>&1 | tail -50
+          ls -la build/app/outputs/flutter-apk/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xiaomao-tv1
+          path: src/build/app/outputs/flutter-apk/*.apk
