@@ -12,6 +12,10 @@ jobs:
           cd src
           git apply ../xiaomao-tv/xiaomao-tv1.patch
           grep -n "leanback" android/app/src/main/AndroidManifest.xml
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.35.7
